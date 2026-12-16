@@ -1,0 +1,14 @@
+format = """
+[┌─\\[](#00E5FF)$directory$git_branch$git_status[\\]](#00E5FF)
+[└─▶](#39FF14) """
+
+[directory]
+style = "bold #00E5FF"
+truncation_length = 3
+
+[git_branch]
+symbol = "  "
+style = "bold #39FF14"
+
+[git_status]
+style = "bold #FFB300"

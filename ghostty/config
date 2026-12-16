@@ -1,0 +1,11 @@
+font-family = JetBrainsMono Nerd Font
+font-size = 13
+background = #0B0E14
+foreground = #E0F7FA
+cursor-color = #00E5FF
+selection-background = #004D59
+background-opacity = 0.88
+background-blur-radius = 20
+window-padding-x = 12
+window-padding-y = 10
+macos-titlebar-style = hidden

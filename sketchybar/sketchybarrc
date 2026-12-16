@@ -1,0 +1,39 @@
+#!/bin/bash
+
+# Avionics HUD Bar Appearance
+sketchybar --bar height=28 blur_radius=20 position=top sticky=on \
+                 padding_left=12 padding_right=12 color=0xcc0b0e14
+
+sketchybar --default icon.font="JetBrainsMono Nerd Font:Bold:13.0" \
+                     icon.color=0xff00e5ff \
+                     label.font="JetBrainsMono Nerd Font:Medium:12.0" \
+                     label.color=0xffe0f7fa \
+                     padding_left=6 padding_right=6
+
+# Register AeroSpace workspace listener
+sketchybar --add event aerospace_workspace_change
+
+# Add Mission Workspace Callsigns
+for sid in 1-CMD 2-DEV 3-NET 4-SYS; do
+  sketchybar --add item space.$sid left \
+             --subscribe space.$sid aerospace_workspace_change \
+             --set space.$sid \
+             background.color=0x3300e5ff \
+             background.corner_radius=4 \
+             background.height=20 \
+             background.drawing=off \
+             label="$sid" \
+             click_script="aerospace workspace $sid" \
+             script="$HOME/.config/sketchybar/plugins/aerospace.sh $sid"
+done
+
+# Right-Side Telemetry (UTC/Local Clock & Battery)
+sketchybar --add item clock right \
+           --set clock update_freq=10 icon="󰥔" \
+           script="sketchybar --set clock label=\"\$(date '+%H:%M')\""
+
+sketchybar --add item battery right \
+           --set battery update_freq=60 icon="󰁹" \
+           script="sketchybar --set battery label=\"\$(pmset -g batt | grep -Eo '\d+%' | head -1)\""
+
+sketchybar --update
